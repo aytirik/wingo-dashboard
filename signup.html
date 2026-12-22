@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign up | Wingo department reports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600&family=Vazirmatn:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="auth" data-page="signup">
+<header class="auth-top"><a class="brand" href="index.html" data-logo></a></header>
+<main class="auth-main">
+  <section class="auth-hero">
+    <h1>Set up your reporting desk</h1>
+    <p>Pick your department once. Your report form then opens with the right numbers every month.</p>
+    <div class="stack" data-stack aria-hidden="true"></div>
+  </section>
+  <form class="auth-form" id="signup" novalidate>
+    <h2>Sign up</h2>
+    <label class="f">Name<input name="name" autocomplete="name" dir="auto" required></label>
+    <label class="f">Email<input name="email" type="email" autocomplete="email" required></label>
+    <label class="f">Password<input name="password" type="password" autocomplete="new-password" required></label>
+    <fieldset class="seg"><legend>Role</legend>
+      <label><input type="radio" name="role" value="dept" checked><span>Department lead</span></label>
+      <label><input type="radio" name="role" value="manager"><span>Management</span></label>
+    </fieldset>
+    <label class="f" data-dept-field>Department<select name="dept"></select></label>
+    <p class="err" role="alert" hidden></p>
+    <button class="btn primary wide">Register</button>
+    <p class="fine">Already registered? <a href="index.html">Log in</a></p>
+  </form>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Log in | Wingo department reports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600&family=Vazirmatn:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="auth" data-page="login">
+<header class="auth-top"><a class="brand" href="index.html" data-logo></a></header>
+<main class="auth-main">
+  <section class="auth-hero">
+    <h1>Every department, one monthly report</h1>
+    <p>Fill in your numbers, get them checked and scored, and close the month with a finished archive.</p>
+    <div class="stack" data-stack aria-hidden="true"></div>
+  </section>
+  <form class="auth-form" id="login" novalidate>
+    <h2>Log in</h2>
+    <fieldset class="seg"><legend>I am signing in as</legend>
+      <label><input type="radio" name="role" value="dept" checked><span>Department lead</span></label>
+      <label><input type="radio" name="role" value="manager"><span>Management</span></label>
+    </fieldset>
+    <label class="f" data-dept-field>Department<select name="dept"></select></label>
+    <label class="f">Email<input name="email" type="email" autocomplete="username" required></label>
+    <label class="f">Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <p class="err" role="alert" hidden></p>
+    <button class="btn primary wide">Log in</button>
+    <p class="fine">New here? <a href="signup.html">Sign up</a></p>
+    <p class="fine">This is a demo sign-in. Any email and password work.</p>
+  </form>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
