@@ -10,7 +10,7 @@ body{font:400 17px/1.5 Rubik,Vazirmatn,system-ui,sans-serif;color:#fafafa;width:
 .ft{position:absolute;left:72px;right:72px;bottom:24px;display:flex;justify-content:space-between;font-size:13px;color:#a9b3b0}
 .cover h1{font-weight:600;font-size:92px;line-height:1.02;margin-top:150px;max-width:11ch}
 .cover p{font-weight:300;font-size:22px;margin-top:26px}
-.cover .art{position:absolute;right:20px;bottom:0;width:590px}
+.cover .art{position:absolute;right:90px;bottom:130px;width:440px}.cover .art img{display:block;width:100%}
 .logo{display:flex;align-items:center;gap:12px}.logo svg{width:58px}
 .logo b{display:block;font-size:22px;letter-spacing:.04em;line-height:1;font-weight:600}.logo span{display:block;font-size:12px;letter-spacing:.42em;margin-top:6px;line-height:1}
 .hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:26px}
@@ -51,7 +51,7 @@ async function buildArchive(month, rows) {
   const page = (cls, html) => { const p = doc.createElement("section"); p.className = "pg " + cls; p.innerHTML = html; doc.body.append(p); return p; };
   const avg = (rows.reduce((a, x) => a + x.review.score, 0) / rows.length).toFixed(1);
 
-  page("cover", `<div class="logo">${LOGO}</div><h1>${esc(name)}</h1><p>Monthly report of ${rows.length} department${rows.length > 1 ? "s" : ""}</p><div class="art">${containers(rows.slice(0, 3).map(x => DEPT[x.dept].short))}</div>`);
+  page("cover", `<div class="logo">${LOGO}</div><h1>${esc(name)}</h1><p>Monthly report of ${rows.length} department${rows.length > 1 ? "s" : ""}</p><div class="art"><img src="${COVER_ART}" alt=""></div>`);
   page("", `<div class="hd"><h2>The month at a glance</h2><div class="sc"><b>${avg}</b>average quality score</div></div>
     <table class="tot"><tr><th>Department</th><th>Key figure</th><th></th><th>Change from last month</th><th>Quality score</th></tr>
     ${rows.map(x => { const k = headline(x.dept, x.r); const d = k && delta(x.dept, k.key, month, x.r); return `<tr><td>${esc(DEPT[x.dept].name)}</td><td>${k ? esc(k.label) : "No figures"}</td><td class="big">${k ? fmtV(k, kv(x.dept, x.r, k.key)) : ""}</td><td class="${d ? d.cls : ""}">${d ? d.text : "No earlier figure"}</td><td>${x.review.score} / 10</td></tr>`; }).join("")}</table>`);

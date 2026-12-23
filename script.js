@@ -5,31 +5,31 @@ const K = (key, label, unit = "n", good = 1, calc) => ({ key, label, unit, good,
 const ratio = (a, b) => k => k[a] != null && k[b] ? k[a] / k[b] * 100 : null;
 const minus = (a, b) => k => k[a] != null && k[b] != null ? k[a] - k[b] : null;
 const DEPTS = [
-  { id: "finance", name: "Finance", short: "FINANCE", main: "net", kpis: [
+  { id: "finance", name: "Finance", main: "net", kpis: [
     K("depTx", "Deposit transactions"), K("depVol", "Deposit volume", "$"), K("wdTx", "Withdrawal transactions", "n", 0), K("wdVol", "Withdrawal volume", "$", -1),
     K("net", "Net deposit", "$", 1, minus("depVol", "wdVol")), K("within1h", "Withdrawals within 1 hour", "%"), K("blocked", "Blocked deposits", "n", -1), K("resolved", "Blocked deposits resolved", "%"), K("rial", "Rial gateway volume", "$")],
     table: { title: "Performance by gateway", cols: ["Gateway", "Deposits", "Deposit volume", "Withdrawals", "Withdrawal volume"] } },
-  { id: "ops", name: "OPS & Account Management", short: "ACCOUNTS", main: "net", kpis: [
+  { id: "ops", name: "OPS & Account Management", main: "net", kpis: [
     K("assigned", "Assigned clients", "n", 0), K("reached", "Reached clients"), K("reach", "Reach rate", "%", 1, ratio("reached", "assigned")), K("ftd", "FTD clients"), K("ftdAmt", "FTD amount", "$"),
     K("dep", "Total deposits", "$"), K("wd", "Total withdrawals", "$", -1), K("net", "Net deposit", "$", 1, minus("dep", "wd")), K("within15", "Withdrawals within 15 min", "%")],
     table: { title: "Account managers", cols: ["Account manager", "Reach rate", "FTD clients", "Total deposit", "Net deposit"] } },
-  { id: "ib", name: "IB & Partnership", short: "PARTNERS", main: "net", kpis: [
+  { id: "ib", name: "IB & Partnership", main: "net", kpis: [
     K("total", "Total IBs"), K("active", "Active IBs"), K("apps", "IB applications"), K("activated", "Activated IBs"), K("rate", "Activation rate", "%", 1, ratio("activated", "apps")),
     K("dep", "Total deposit", "$"), K("net", "Net deposit", "$"), K("lots", "Traded lots"), K("ftd", "Partner FTDs")],
     table: { title: "Top partners", cols: ["Partner", "Total deposit", "Net deposit"] } },
-  { id: "product", name: "Product & Development", short: "PRODUCT", main: "initiatives", kpis: [
+  { id: "product", name: "Product & Development", main: "initiatives", kpis: [
     K("initiatives", "Initiatives delivered"), K("tracked", "Items tracked", "n", 0), K("delivered", "Items delivered"), K("rate", "Completion rate", "%", 1, ratio("delivered", "tracked")),
     K("progress", "Items in progress", "n", 0), K("review", "Items in review", "n", -1), K("blocked", "Delayed or blocked items", "n", -1), K("critical", "Open critical bugs", "n", -1)],
     table: { title: "Initiatives", cols: ["Initiative", "Status", "Outcome"] } },
-  { id: "support", name: "Customer Support", short: "SUPPORT", main: "chats", kpis: [
+  { id: "support", name: "Customer Support", main: "chats", kpis: [
     K("chats", "Total chats", "n", 0), K("missed", "Missed chats", "n", -1), K("missRate", "Missed chat rate", "%", -1, ratio("missed", "chats")), K("csat", "Satisfaction rate", "%"),
     K("tickets", "Tickets received", "n", 0), K("closed", "Tickets closed"), K("tagged", "Tag coverage", "%"), K("accuracy", "Answer accuracy", "%")],
     table: { title: "Most common topics", cols: ["Topic", "Cases"] } },
-  { id: "marketing", name: "Marketing", short: "MARKETING", main: "users", kpis: [
+  { id: "marketing", name: "Marketing", main: "users", kpis: [
     K("users", "New users"), K("verified", "Verified users"), K("ftd", "FTDs"), K("ftdAmt", "FTD amount", "$"), K("impressions", "Ad impressions"), K("leads", "Leads"), K("spend", "Ad spend", "$", 0)],
     table: { title: "Campaigns", cols: ["Campaign", "Goal", "Result"] } },
-  { id: "pr", name: "PR", short: "PR", main: null, kpis: [], table: { title: "Activities", cols: ["Activity", "Status", "Result"] } },
-  { id: "academy", name: "Mind & Academy", short: "ACADEMY", main: "courses", kpis: [
+  { id: "pr", name: "PR", main: null, kpis: [], table: { title: "Activities", cols: ["Activity", "Status", "Result"] } },
+  { id: "academy", name: "Mind & Academy", main: "courses", kpis: [
     K("courses", "Courses in development"), K("published", "Courses published"), K("training", "Staff training programs"), K("research", "Research projects completed"), K("partners", "Educational partners identified")],
     table: { title: "Projects", cols: ["Project", "Status", "Progress"] } }
 ];
@@ -62,14 +62,6 @@ function parseNum(s) {
 
 /* ---------- brand drawings ---------- */
 const LOGO = `<svg viewBox="0 0 92 56" aria-hidden="true"><path fill="#0e8562" d="M0 4h20l12 48H14z"/><path fill="#01b990" d="M14 52 30 4h16L32 52z"/><path fill="#0e8562" d="M30 4h16l12 48H42z"/><path fill="#01b990" d="M42 52 54 18h16L58 52z"/><path fill="#3fe0a8" d="M62 18 92 2 74 38z"/></svg><div><b>WINGO</b><span>GROUP</span></div>`;
-function containers(names) {
-  const box = (x, y, n, i) => {
-    const ribs = Array.from({ length: 15 }, (_, j) => { const a = (j + 1) / 16; return `<path d="M${90 + 330 * a} ${2 + 50 * a}V${122 + 50 * a - 14 * a}" stroke="#000" stroke-opacity=".5" stroke-width="3"/>`; }).join("");
-    return `<g transform="translate(${x} ${y})"><path d="M90 0 420 50V160L90 124z" fill="url(#cf)"/>${ribs}<path d="M90 0 30 56V166L90 124z" fill="url(#cs)"/><path d="M90 0 420 50" stroke="#fff" stroke-opacity=".35"/><path d="M90 0V124" stroke="#00ffc7" stroke-opacity=".55" stroke-width="2"/><text transform="matrix(.98 .148 0 1 255 102)" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="600" font-size="40" fill="#e9efed">${esc(n)}</text></g>`;
-  };
-  const pos = [[30, 8], [0, 128], [52, 248]];
-  return `<svg viewBox="0 0 480 440"><defs><linearGradient id="cf" x1="0" x2="1" y2=".4"><stop stop-color="#30393a"/><stop offset="1" stop-color="#0d1111"/></linearGradient><linearGradient id="cs" y2="1" x2=".2"><stop stop-color="#0bdc9f"/><stop offset="1" stop-color="#06402f"/></linearGradient></defs>${names.map((n, i) => [n, i]).reverse().map(([n, i]) => box(...pos[i], n, i)).join("")}</svg>`;
-}
 
 /* ---------- storage ---------- */
 const KEY = "wingo.reports.v1";
@@ -103,7 +95,6 @@ let toastT; function toast(t) { const el = $("#toast"); if (!el) return; el.text
 function authPage() {
   const form = $("form"), dept = form.elements.dept, err = $(".err", form);
   dept.innerHTML = DEPTS.map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join("");
-  $("[data-stack]").innerHTML = containers(["FINANCE", "SUPPORT", "PARTNERS"]);
   const sync = () => $("[data-dept-field]").hidden = form.elements.role.value !== "dept";
   form.addEventListener("change", sync); sync();
   if (form.id === "login") form.elements.email.addEventListener("change", e => {
