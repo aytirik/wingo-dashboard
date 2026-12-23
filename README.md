@@ -10,4 +10,4 @@ Open `index.html` in a browser. There is nothing to install.
 
 - Sign-in is simulated: any email and password work, and passwords are never stored.
 - Reports are kept in the browser's localStorage, so they stay on one computer.
-- The dashboard starts empty. An optional local `seed-data.js` can preload reports; it is not part of this repository.
+- The dashboard opens with demo reports from `demo-data.js`. Every name, number and event in them is made up.

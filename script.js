@@ -115,14 +115,24 @@ function authPage() {
 }
 
 /* ---------- dashboard ---------- */
+async function demoArchives() {
+  for (const m of [...new Set(WINGO_DEMO.map(r => r.month))]) {
+    const ready = () => !S.archives[m] && shown(m).every(d => status(m, d) === "approved");
+    if (!ready()) continue;
+    const html = await buildArchive(m, shown(m).map(d => ({ dept: d, r: rep(m, d), review: rev(m, d) })));
+    if (!ready()) continue;
+    S.archives[m] = { html, at: new Date().toISOString(), by: "Boss McBossface" }; save();
+    if (m === month && view !== "review" && view !== "report") render();
+  }
+}
 let me, month, view, trendDept, reviewDept;
 const isMgr = () => me.role === "manager";
 function start() {
   me = S.users[S.session];
   if (!me) { location.replace("index.html"); return; }
-  if (window.WINGO_SEED && !S.seeded) {
-    WINGO_SEED.forEach(({ month, dept, ...r }) => S.reports[rid(month, dept)] ??= { ...r, status: "submitted", by: "Drive import" });
-    S.seeded = true; save();
+  if (window.WINGO_DEMO && !S.seeded) {
+    WINGO_DEMO.forEach(({ month, dept, review, ...r }) => { const id = rid(month, dept); if (S.reports[id]) return; S.reports[id] = r; if (review) S.reviews[id] = review; });
+    S.seeded = true; save(); demoArchives();
   }
   const keys = Object.keys(S.reports).map(k => k.split("/")[0]).sort();
   const months = []; for (let m = thisMonth(); m >= (keys[0] || shift(thisMonth(), -5)); m = shift(m, -1)) months.push(m);
@@ -278,7 +288,7 @@ function review() {
       <section class="panel"><h2>Automatic checks</h2><ul class="checks"></ul></section>
       <section class="panel"><h2>Quality score</h2><div class="scorer" role="group" aria-label="Quality score from 1 to 10">${Array.from({ length: 10 }, (_, i) => `<button type="button" data-s="${i + 1}" aria-pressed="${score === i + 1}" ${locked ? "disabled" : ""}>${i + 1}</button>`).join("")}</div>
         <label class="f">Note to the department<textarea id="note" rows="3" dir="auto" ${locked ? "disabled" : ""}>${esc(locked ? v.note : "")}</textarea></label>
-        <p class="fine">${r.at ? `Sent by ${esc(r.by)}, ${when(r.at)}.` : "Imported from the Drive report."}${r.edited ? " Corrected by management." : ""}</p>
+        <p class="fine">${r.at ? `Sent by ${esc(r.by)}, ${when(r.at)}.` : "Imported report."}${r.edited ? " Corrected by management." : ""}</p>
         ${locked ? (S.archives[month] ? `<p class="fine">This month is finalized.</p>` : `<button class="btn" id="reopen">Reopen for changes</button>`) : `<p class="err" role="alert" hidden></p><div class="acts"><button class="btn" id="back">Send back</button><button class="btn primary" id="ok">Approve</button></div>`}</section></aside></div>`;
     const list = $(".checks", V), show = () => list.innerHTML = checkHTML(checks(dept, r)); show();
     if ($("#reopen")) $("#reopen").onclick = () => { S.reports[id].status = "submitted"; save(); render(); };
